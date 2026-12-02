@@ -12,8 +12,8 @@ id = "6f2d52f58a114982867c57ee5641928a"
 
 [vars]
 TIMEZONE = "Asia/Manila"   # your timezone
-WINDOW_START = "09:00"
-WINDOW_END = "21:30"
+WINDOW_START = "07:30"
+WINDOW_END = "23:30"
 MIN_PINGS = "5"
 MAX_PINGS = "8"
 MIN_GAP_MIN = "90"
