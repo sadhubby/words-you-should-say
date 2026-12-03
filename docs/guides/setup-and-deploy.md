@@ -1,7 +1,7 @@
 # Setup and deploy
 
 Status: Complete
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## Overview
 
@@ -47,3 +47,13 @@ The first time you run `wrangler secret put` before any deploy, it asks to creat
 ### Tuning
 
 Edit `[vars]` in `wrangler.toml` and redeploy. A change to the window or ping counts takes effect from the **next** day's plan, because today's plan is already in KV.
+
+Edit `src/messages.ts` and redeploy to change the lines. This takes effect on the very next ping. For new classic lines, follow the rules in `docs/features/love-ping.md` (accurate, public domain, source in parentheses).
+
+Changing a secret (`wrangler secret put`) applies immediately. No redeploy needed.
+
+### Troubleshooting
+
+- **Telegram `404 Not Found`** on `sendMessage`: the bot token in the URL is wrong. Common causes: `<>` brackets left in, the `bot` prefix missing, or a partial token. A wrong chat id gives `chat not found` instead. Once a test curl returns `"ok":true`, set the secret again with the same token.
+- **The KV namespace id in `wrangler.toml` is not a credential** and is not the bot token.
+- **Nothing arriving**: run `npx wrangler tail`. Check the bot chat isn't muted and that Telegram is allowed in iPhone Focus modes.
